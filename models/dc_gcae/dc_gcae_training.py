@@ -10,7 +10,7 @@ from models.dc_gcae.dc_gcae import save_checkpoint
 from utils.train_utils import calc_reg_loss
 
 
-def dc_gcae_train(dc_gcae, dataset, args, optimizer=None, scheduler=None, stop_cret=1e-3):
+def dc_gcae_train(dc_gcae, loader, args, optimizer=None, scheduler=None, stop_cret=1e-3):
     """
     By now, the following should have been completed:
     Step 1: Pretraining the AE
@@ -27,10 +27,10 @@ def dc_gcae_train(dc_gcae, dataset, args, optimizer=None, scheduler=None, stop_c
     ckpt_dir, ckpt_filename = get_ckpt_path(args)
     args.ckpt_filename = ckpt_filename
 
-    loader_args = {'batch_size': args.batch_size, 'num_workers': args.num_workers, 'pin_memory': True, }
-    dataset.return_indices = True
-    e_loader = torch.utils.data.DataLoader(dataset, shuffle=False, **loader_args)
-    m_loader = torch.utils.data.DataLoader(dataset, shuffle=True, drop_last=True, **loader_args)
+    loader_args = {'batch_size': loader.batch_size, 'num_workers': loader.num_workers, 'pin_memory': True, }
+    loader.dataset.return_indices = True
+    e_loader = torch.utils.data.DataLoader(loader.dataset, shuffle=False, **loader_args)
+    m_loader = torch.utils.data.DataLoader(loader.dataset, shuffle=True, drop_last=True, **loader_args)
 
     reco_loss_fn = nn.MSELoss(size_average=True).to(args.device)
     cls_loss_fn = nn.KLDivLoss(size_average=False).to(args.device)
