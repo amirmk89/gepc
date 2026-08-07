@@ -72,7 +72,7 @@ def main():
         encoder = Encoder(model=fe_model).to(args.device)
         hidden_dim, initial_clusters = init_clusters(dataset, dcec_args, encoder)
         dc_gcae = DC_GCAE(fe_model, hidden_dim, n_clusters=args.n_clusters, initial_clusters=initial_clusters)
-        _, log_dict['F_delta_labels'], log_dict['F_dcec_loss'] = dc_gcae_train(dc_gcae, dataset['train'], dcec_args)
+        _, log_dict['F_delta_labels'], log_dict['F_dcec_loss'] = dc_gcae_train(dc_gcae, loader['train'], dcec_args)
 
     # Normality scoring phase
     dc_gcae.eval()
